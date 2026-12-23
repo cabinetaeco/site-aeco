@@ -1,0 +1,23 @@
+{
+  "nom": "AECO",
+  "baseline": "Cabinet indépendant d'économie de la construction",
+  "email": "contact@cabinetaeco.fr",
+  "telephone": "02 33 72 71 02",
+  "linkedin": "https://www.linkedin.com/company/66876772/",
+  "agences": [
+    { "ville": "Saint-Lô", "role": "Siège", "adresse": "105 rue Torteron", "cp": "50000 Saint-Lô" },
+    { "ville": "Paris", "role": "Agence", "adresse": "97 avenue de Paris", "cp": "94160 Saint-Mandé" }
+  ],
+  "chiffres": [
+    { "valeur": "2020", "libelle": "Création du cabinet" },
+    { "valeur": "86", "libelle": "Références publiées" },
+    { "valeur": "2", "libelle": "Agences, Normandie et Paris" },
+    { "valeur": "100 %", "libelle": "Indépendant" }
+  ],
+  "labels": [
+    "Qualification OPQTECC",
+    "Certifié Pro-Paille",
+    "Membre de l'UNTEC",
+    "HUB des Prescripteurs Bas Carbone"
+  ]
+}

@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const valeurs = [
+  { t: 'Engagés', d: 'Les enjeux environnementaux et sociaux sont au centre de nos choix : matériaux biosourcés et géosourcés, circuits courts, réemploi.' },
+  { t: 'Justes', d: 'Un chiffrage précis, argumenté et transparent, qui sert la décision plutôt que de la contraindre.' },
+  { t: 'Indépendants', d: 'Aucun lien avec les entreprises ni les fournisseurs : notre seul intérêt est celui du projet.' },
+];
+const clients = [
+  { t: 'Maîtres d’ouvrage privés', d: 'Promoteurs, investisseurs, concepteurs, architectes, entreprises.' },
+  { t: 'Maîtres d’ouvrage publics', d: 'État, collectivités, bailleurs sociaux, institutions.' },
+  { t: 'Assureurs & experts', d: 'Sinistres amiables, judiciaires et incendie.' },
+];
+---
+<Base title="À propos">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">À propos</p>
+      <h1>Un cabinet <em>indépendant</em>, fondé en 2020.</h1>
+      <p class="lead">AECO réalise audits, conseils, management et ingénierie économique pour les projets de construction, de rénovation et de réhabilitation, depuis la Normandie et Paris, partout en France.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <p class="eyebrow">Nos valeurs</p>
+      <div class="list">
+        {valeurs.map((v) => <div class="row reveal"><h3 class="serif" style="font-size:2rem">{v.t}</h3><p class="muted">{v.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap split">
+      <p class="eyebrow">Pour qui</p>
+      <div class="list">
+        {clients.map((v) => <div class="row reveal"><h3>{v.t}</h3><p class="muted">{v.d}</p></div>)}
+        <p class="muted" style="margin-top:2rem">Équipements de santé, d’enseignement, de sport et de petite enfance · logements, résidences et hôtellerie · bureaux, commerces et tertiaire · équipements techniques · logistique et industrie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <p class="eyebrow">L’équipe <span class="draft">contenu à fournir</span></p>
+      <div class="team">
+        <div class="person reveal">
+          <div class="person__img"></div>
+          <h3>Alexandre Cerisier</h3>
+          <p class="tag">Fondateur</p>
+        </div>
+        <div class="person reveal"><div class="person__img"></div><h3>Prénom Nom</h3><p class="tag">Économiste</p></div>
+        <div class="person reveal"><div class="person__img"></div><h3>Prénom Nom</h3><p class="tag">Économiste</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap split">
+      <p class="eyebrow">Qualifications & réseaux</p>
+      <ul class="labels">{site.labels.map((l) => <li>{l}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+  .row p { margin: 0; }
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .person__img { aspect-ratio: 3 / 4; background: var(--paper-2); margin-bottom: 1rem; }
+  .labels { list-style: none; padding: 0; margin: 0; }
+  .labels li { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 300; padding-block: 1.2rem; border-top: 1px solid #33363a; }
+  @media (max-width: 700px) { .row, .team { grid-template-columns: 1fr; } }
+</style>

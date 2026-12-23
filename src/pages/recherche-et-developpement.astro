@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+const axes = [
+  { t: 'Coût-carbone', d: 'Relier dès l’esquisse le coût d’un ouvrage et son empreinte carbone, pour arbitrer sur les deux à la fois.' },
+  { t: 'Matériaux biosourcés', d: 'Capitaliser les retours de chantier sur la paille, le bois et la terre, pour fiabiliser leur chiffrage. AECO est certifié Pro-Paille.' },
+  { t: 'Données & ratios', d: 'Construire une base de ratios issue de nos projets pour estimer plus tôt et plus juste.' },
+  { t: 'BIM & quantités dynamiques', d: 'Des métrés liés à la maquette et aux descriptifs, mis à jour à chaque évolution du projet.' },
+];
+---
+<Base title="Recherche & développement">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">R&D <span class="draft">texte provisoire</span></p>
+      <h1>Inventer l’économie de la construction <em>bas carbone</em>.</h1>
+      <p class="lead">L’innovation est au centre de nos réflexions. Membre du HUB des Prescripteurs Bas Carbone animé par l’IFPEB et Carbone 4 depuis 2024, AECO développe ses propres méthodes et outils.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap axes">
+      {axes.map((a, i) => (
+        <div class="axe reveal">
+          <span class="serif" style="font-size:2.4rem;color:var(--accent)">0{i + 1}</span>
+          <h2 style="font-size:clamp(1.6rem,2.4vw,2.2rem);margin:1.5rem 0 1rem">{a.t}</h2>
+          <p class="muted">{a.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .axes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .axe { padding: 3rem 3rem 3rem 0; border-top: 1px solid var(--line); }
+  .axe:nth-child(even) { padding-left: 3rem; border-left: 1px solid var(--line); }
+  @media (max-width: 760px) { .axes { grid-template-columns: 1fr; } .axe:nth-child(even) { padding-left: 0; border-left: 0; } }
+</style>

@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import RefCard from '../../components/RefCard.astro';
+import { render } from 'astro:content';
+import { getReferences } from '../../lib/content';
+export async function getStaticPaths() {
+  const refs = await getReferences();
+  return refs.map((r) => ({ params: { slug: r.slug }, props: { r, refs } }));
+}
+const { r, refs } = Astro.props;
+const { Content } = await render(r.entry);
+const fiche = [
+  ['Lieu', r.lieu], ['Maître d’ouvrage', r.maitreOuvrage], ['Architecte', r.architecte],
+  ['Surface', r.surface], ['Montant des travaux', r.montant], ['Performance', r.performance],
+  ['Mission AECO', r.mission], ['Année', r.annee],
+].filter(([, v]) => v);
+const autres = refs.filter((x) => x.slug !== r.slug && x.categorie === r.categorie).slice(0, 3);
+---
+<Base title={r.titre} description={`${r.programme} — ${r.lieu}. Référence AECO.`}>
+  <section class="page-head" style="border:0">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/references/">Références</a> / {r.categorie}</p>
+      <h1>{r.titre}</h1>
+      <p class="lead">{r.programme}</p>
+    </div>
+  </section>
+  <div class="wrap"><img class="cover" src={r.image} alt={r.titre} /></div>
+
+  <section class="section">
+    <div class="wrap split">
+      <dl class="fiche">
+        {fiche.map(([k, v]) => <div><dt class="tag">{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <div>
+        <div class="prose"><Content /></div>
+        <div class="galerie">
+          {r.galerie.map((g: string) => <img src={g} alt="" loading="lazy" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {autres.length > 0 && (
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 style="margin-bottom:3rem">Dans la même <em>catégorie</em></h2>
+        <div class="more">{autres.map((x) => <RefCard r={x} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .eyebrow a:hover { color: var(--ink); }
+  .cover { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  .fiche { margin: 0; }
+  .fiche div { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  .fiche dd { margin: .3rem 0 0; font-size: 1.1rem; }
+  .prose:not(:empty) { margin-bottom: 2.5rem; font-size: 1.15rem; font-weight: 300; }
+  .galerie { display: grid; gap: 2rem; }
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  @media (max-width: 860px) { .more { grid-template-columns: 1fr; } }
+</style>

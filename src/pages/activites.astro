@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+const poles = [
+  { n: '01', t: 'Économie de projet', intro: 'En équipe de maîtrise d’œuvre ou directement pour le maître d’ouvrage, en construction neuve comme en réhabilitation. Nous travaillons en BIM, avec des quantités dynamiques liées aux descriptifs.',
+    items: ['Prescription et pièces écrites (CCTP, descriptifs)', 'Quantitatifs et métrés', 'Estimations, analyses et contrôle des coûts', 'Assistance aux marchés : analyse des offres, mise au point, rapport', 'Gestion financière de chantier : travaux modificatifs, situations, DGD', 'Coût global : investissement, maintenance, exploitation'] },
+  { n: '02', t: 'Carbone & réemploi', intro: 'Matériaux biosourcés et géosourcés, approvisionnement local, économie circulaire : nous menons l’ACV dès les premières esquisses, dans une approche coût-carbone.',
+    items: ['Diagnostic ressources et PEMD', 'Analyse de cycle de vie et bilan carbone', 'Calcul du taux de matériaux biosourcés'] },
+  { n: '03', t: 'Cost management & AMO économique', intro: 'Aux côtés du maître d’ouvrage pour fixer, tenir et justifier l’enveloppe : planifier, estimer, budgéter, contrôler, comparer.',
+    items: ['Études de faisabilité', 'Analyse, valorisation et repositionnement d’actifs', 'Audits et conseils technico-économiques', 'Suivi d’enveloppe financière et reporting', 'Revue économique indépendante'] },
+  { n: '04', t: 'Achats', intro: 'Une consultation des entreprises structurée pour obtenir le juste prix.',
+    items: ['Gestion des achats de travaux', 'Sourcing d’entreprises', 'Négociation et optimisation des coûts'] },
+  { n: '05', t: 'Expertise, assurance & juridique', intro: 'Dans le cadre de la convention CRAC : Dommages-Ouvrage, polices de chantier, Tous Risques Chantier et missions judiciaires, pour tous types de bâtiments.',
+    items: ['Analyse des désordres et métrés contradictoires', 'Étude des travaux réparatoires, estimation et descriptifs', 'Consultation, analyse et négociation des offres', 'Représentation du client en expertise judiciaire'] },
+];
+---
+<Base title="Activités">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Activités</p>
+      <h1>De l’esquisse au <em>décompte final</em>.</h1>
+      <p class="lead">Cinq domaines d’intervention, en maîtrise d’œuvre comme en assistance à maîtrise d’ouvrage, de la faisabilité jusqu’à l’exploitation.</p>
+    </div>
+  </section>
+
+  {poles.map((p, i) => (
+    <section class:list={['section', { 'section--alt': i % 2 === 1 }]} id={`pole-${p.n}`}>
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="serif num">{p.n}</span>
+          <h2>{p.t}</h2>
+        </div>
+        <div class="reveal">
+          <p class="lead">{p.intro}</p>
+          <ul class="items">{p.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .num { font-size: 3rem; color: var(--accent); display: block; margin-bottom: 1rem; }
+  .items { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .items li { padding-block: 1rem; border-top: 1px solid var(--line); }
+  .items li:last-child { border-bottom: 1px solid var(--line); }
+</style>

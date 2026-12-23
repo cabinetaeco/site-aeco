@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getActualites, fmtDate as fmt } from '../../lib/content';
+const list = await getActualites();
+---
+<Base title="Actualités">
+  <section class="page-head">
+    <div class="wrap"><p class="eyebrow">Actualités</p><h1>La vie du <em>cabinet</em>.</h1></div>
+  </section>
+  <section class="section--tight">
+    <div class="wrap">
+      {list.map((a) => (
+        <a href={`/actualites/${a.slug}/`} class="row reveal">
+          {a.image ? <img src={a.image} alt="" loading="lazy" /> : <div class="ph"></div>}
+          <div>
+            <p class="tag">{a.categorie} · {fmt(a.date)}</p>
+            <h2 style="font-size:clamp(1.5rem,2.4vw,2.2rem);margin:.6rem 0 1rem">{a.titre}</h2>
+            <p class="muted">{a.extrait}</p>
+            <span class="link-arrow">Lire</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .row { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; padding-block: 3rem; border-bottom: 1px solid var(--line); align-items: center; }
+  .row img, .ph { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--paper-2); }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+</style>

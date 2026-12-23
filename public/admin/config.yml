@@ -1,0 +1,124 @@
+# Espace d'administration du site AECO (Decap CMS).
+# Chaque enregistrement crée un commit dans le dépôt GitHub ; le site se reconstruit
+# et se publie automatiquement en 1 à 2 minutes.
+
+backend:
+  name: github
+  repo: cabinetaeco/site-aeco
+  branch: main
+  base_url: https://www.cabinetaeco.fr  # ← adresse du site publié (fonction de connexion)
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Ajout {{collection}} « {{slug}} »"
+    update: "Modification {{collection}} « {{slug}} »"
+    delete: "Suppression {{collection}} « {{slug}} »"
+    uploadMedia: "Ajout image {{path}}"
+    deleteMedia: "Suppression image {{path}}"
+
+# En local (npx decap-server), l'admin écrit directement dans les fichiers du projet.
+local_backend: true
+
+locale: fr
+site_url: https://www.cabinetaeco.fr
+display_url: https://www.cabinetaeco.fr
+
+
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: actualites
+    label: Actualités
+    label_singular: Actualité
+    folder: src/content/actualites
+    create: true
+    slug: "{{titre}}"
+    identifier_field: titre
+    summary: "{{titre}} — {{date | date('DD/MM/YYYY')}}"
+    sortable_fields: [date, titre]
+    fields:
+      - { name: titre, label: Titre, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, default: "{{now}}" }
+      - { name: categorie, label: Catégorie, widget: select, options: [Cabinet, Concours, Chantier, Engagement, Événement, Recrutement] }
+      - { name: image, label: Image principale, widget: image, required: false }
+      - { name: extrait, label: "Résumé (2 lignes, affiché dans les listes)", widget: text }
+      - { name: body, label: Texte, widget: markdown, required: false }
+
+  - name: references
+    label: Références
+    label_singular: Référence
+    folder: src/content/references
+    create: true
+    slug: "{{titre}}"
+    identifier_field: titre
+    summary: "{{titre}} — {{lieu}} ({{categorie}})"
+    sortable_fields: [ordre, titre, categorie]
+    view_groups:
+      - { label: Catégorie, field: categorie }
+    fields:
+      - { name: titre, label: Nom du projet, widget: string }
+      - { name: programme, label: "Programme (ex. : Construction d'un EHPAD)", widget: string }
+      - { name: categorie, label: Catégorie, widget: select, options: ["Équipements", "Logements", "Tertiaire", "Industrie / Technique"] }
+      - { name: lieu, label: "Lieu (ex. : Canisy (50))", widget: string }
+      - { name: maitreOuvrage, label: Maître d'ouvrage, widget: string, required: false }
+      - { name: architecte, label: Architecte, widget: string, required: false }
+      - { name: surface, label: "Surface (ex. : 4 329 m²)", widget: string, required: false }
+      - { name: montant, label: "Montant des travaux (ex. : 9,2 M€ HT)", widget: string, required: false }
+      - { name: mission, label: Mission AECO, widget: string, required: false }
+      - { name: performance, label: Performance environnementale, widget: string, required: false }
+      - { name: annee, label: Année, widget: string, required: false }
+      - { name: image, label: Photo principale, widget: image }
+      - { name: galerie, label: Autres photos, widget: list, required: false, field: { name: photo, label: Photo, widget: image } }
+      - { name: aLaUne, label: "Afficher sur la page d'accueil", widget: boolean, default: false }
+      - { name: ordre, label: "Ordre d'affichage (1 = en premier)", widget: number, value_type: int, default: 100 }
+      - { name: body, label: Description, widget: markdown, required: false }
+
+  - name: offres
+    label: Offres d'emploi
+    label_singular: Offre d'emploi
+    folder: src/content/offres
+    create: true
+    slug: "{{titre}}"
+    identifier_field: titre
+    summary: "{{titre}} — {{contrat}}, {{lieu}}"
+    fields:
+      - { name: titre, label: "Intitulé du poste (ex. : Économiste de la construction (H/F))", widget: string }
+      - { name: lieu, label: Lieu, widget: select, options: ["Saint-Lô", "Paris", "Saint-Lô ou Paris"] }
+      - { name: contrat, label: Contrat, widget: select, options: [CDI, CDD, Alternance, Stage] }
+      - { name: date, label: Date de publication, widget: datetime, date_format: DD/MM/YYYY, time_format: false, format: YYYY-MM-DD, default: "{{now}}" }
+      - { name: resume, label: Résumé, widget: text }
+      - { name: publiee, label: "Offre ouverte (décocher pour la retirer du site)", widget: boolean, default: true }
+      - { name: body, label: "Description du poste", widget: markdown, required: false }
+
+  - name: reglages
+    label: Réglages du site
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Coordonnées, chiffres clés et labels
+        file: src/data/site.json
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: baseline, label: Signature, widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: telephone, label: Téléphone, widget: string }
+          - { name: linkedin, label: Page LinkedIn, widget: string }
+          - name: agences
+            label: Agences
+            widget: list
+            fields:
+              - { name: ville, label: Ville, widget: string }
+              - { name: role, label: "Rôle (Siège, Agence…)", widget: string }
+              - { name: adresse, label: Adresse, widget: string }
+              - { name: cp, label: Code postal et ville, widget: string }
+          - name: chiffres
+            label: Chiffres clés (page d'accueil)
+            widget: list
+            fields:
+              - { name: valeur, label: Valeur, widget: string }
+              - { name: libelle, label: Libellé, widget: string }
+          - { name: labels, label: Qualifications et réseaux, widget: list, field: { name: label, label: Label, widget: string } }

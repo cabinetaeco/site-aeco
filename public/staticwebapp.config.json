@@ -1,0 +1,17 @@
+{
+  "platform": { "apiRuntime": "node:22" },
+  "trailingSlash": "always",
+  "routes": [
+    { "route": "/projets/", "redirect": "/references/", "statusCode": 301 },
+    { "route": "/missions/", "redirect": "/activites/", "statusCode": 301 },
+    { "route": "/economie/", "redirect": "/activites/", "statusCode": 301 },
+    { "route": "/admin/*", "headers": { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/404/index.html" }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}

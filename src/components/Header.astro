@@ -1,0 +1,53 @@
+---
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/a-propos/', label: 'À propos' },
+  { href: '/activites/', label: 'Activités' },
+  { href: '/references/', label: 'Références' },
+  { href: '/recherche-et-developpement/', label: 'R&D' },
+  { href: '/actualites/', label: 'Actualités' },
+];
+---
+<header class:list={['hd', { 'hd--overlay': overlay }]} data-header>
+  <div class="wrap hd__in">
+    <a href="/" class="hd__logo" aria-label="AECO, accueil"><img src="/logo-aeco.png" alt="AECO" width="757" height="227" /></a>
+    <button class="hd__burger" aria-label="Menu" aria-expanded="false" data-burger><span></span><span></span></button>
+    <nav class="hd__nav" data-nav>
+      {nav.map((n) => <a href={n.href} class:list={{ active: path.startsWith(n.href) }}>{n.label}</a>)}
+      <a href="/contact/" class="hd__cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hd { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s, color .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  .hd__in { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .hd--overlay { color: #fff; }
+  .hd.is-scrolled { background: rgba(245,243,238,.94); backdrop-filter: blur(10px); color: var(--ink); border-color: var(--line); }
+  .hd__logo { display: block; }
+  .hd__logo img { height: 30px; width: auto; mix-blend-mode: multiply; transition: filter .4s; }
+  /* Sur la photo d'accueil : logo passé en blanc */
+  .hd--overlay:not(.is-scrolled) .hd__logo img { filter: invert(1); mix-blend-mode: screen; }
+  .hd__nav { display: flex; gap: 2.2rem; align-items: center; font-size: .82rem; letter-spacing: .08em; }
+  .hd__nav a { position: relative; padding-block: .3rem; }
+  .hd__nav a:not(.hd__cta)::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: currentColor; transition: width .3s; }
+  .hd__nav a:hover::after, .hd__nav a.active::after { width: 100%; }
+  .hd__cta { border: 1px solid currentColor; padding: .55rem 1.2rem !important; }
+  .hd__burger { display: none; background: none; border: 0; color: inherit; width: 32px; height: 32px; cursor: pointer; flex-direction: column; justify-content: center; gap: 7px; }
+  .hd__burger span { display: block; height: 1px; background: currentColor; }
+  @media (max-width: 900px) {
+    .hd__burger { display: flex; }
+    .hd__nav { position: fixed; inset: 84px 0 0; background: var(--paper); color: var(--ink); flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; gap: 1.4rem; font-size: 1.4rem; transform: translateX(100%); transition: transform .4s; }
+    .hd__nav.open { transform: none; }
+  }
+</style>
+
+<script>
+  const h = document.querySelector('[data-header]');
+  const onScroll = () => h?.classList.toggle('is-scrolled', window.scrollY > 40 || !h.classList.contains('hd--overlay'));
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  const b = document.querySelector('[data-burger]'); const n = document.querySelector('[data-nav]');
+  b?.addEventListener('click', () => { const o = n?.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+</script>

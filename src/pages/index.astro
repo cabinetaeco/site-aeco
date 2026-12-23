@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import RefCard from '../components/RefCard.astro';
+import site from '../data/site.json';
+import { getReferences, getActualites, fmtDate as fmt } from '../lib/content';
+const une = (await getReferences()).filter((r) => r.aLaUne).slice(0, 3);
+const news = (await getActualites()).slice(0, 3);
+const metiers = [
+  { n: '01', t: 'Économie de projet', d: 'Prescription, métrés, estimations et analyse des offres, de la faisabilité à la réception.' },
+  { n: '02', t: 'Carbone & réemploi', d: 'ACV, bilan carbone, diagnostic ressources et PEMD, taux de biosourcés.' },
+  { n: '03', t: 'Cost management & AMO', d: 'Budget, arbitrages et contrôle indépendant aux côtés du maître d’ouvrage.' },
+  { n: '04', t: 'Expertise & assurance', d: 'Chiffrage des sinistres, Dommages-Ouvrage, missions judiciaires.' },
+];
+---
+<Base darkHeader>
+  <section class="hero">
+    <img class="hero__img" src="https://cabinetaeco.fr/wp-content/uploads/2024/05/cropped-DUGNY_01_0629-scaled-1.jpg" alt="" />
+    <div class="hero__veil"></div>
+    <div class="wrap hero__txt">
+      <p class="eyebrow">Normandie · Paris</p>
+      <h1>Expert des coûts<br />de projets <em>durables</em></h1>
+      <p class="lead">Cabinet indépendant d’économistes de la construction, de conseils, de cost-management et de management du <span style="white-space:nowrap">coût-carbone</span></p>
+    </div>
+    <a href="#intro" class="hero__scroll" aria-label="Défiler">↓</a>
+  </section>
+
+  <section id="intro" class="section">
+    <div class="wrap split">
+      <p class="eyebrow reveal">Le cabinet</p>
+      <div class="reveal">
+        <p class="lead" style="max-width:30ch;font-size:clamp(1.6rem,2.6vw,2.3rem)">Engagés, justes et <em>indépendants</em>. Nous donnons aux projets une économie claire, maîtrisée et bas carbone.</p>
+        <a href="/a-propos/" class="link-arrow">Découvrir AECO</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="reveal">Nos <em>métiers</em></h2>
+        <a href="/activites/" class="link-arrow">Toutes nos activités</a>
+      </div>
+      <div class="metiers">
+        {metiers.map((m) => (
+          <a href="/activites/" class="metier reveal">
+            <span class="serif metier__n">{m.n}</span>
+            <h3>{m.t}</h3>
+            <p class="muted">{m.d}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="reveal">Références <em>choisies</em></h2>
+        <a href="/references/" class="link-arrow">Toutes les références</a>
+      </div>
+      <div class="refs">
+        {une.map((r, i) => <div class="reveal"><RefCard r={r} large={i === 0} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap chiffres">
+      {site.chiffres.map((c) => (
+        <div class="reveal"><p class="chiffre">{c.valeur}</p><p class="tag">{c.libelle}</p></div>
+      ))}
+    </div>
+    <div class="wrap labels">
+      {site.labels.map((l) => <span>{l}</span>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 class="reveal">Actualités</h2>
+        <a href="/actualites/" class="link-arrow">Toutes les actualités</a>
+      </div>
+      <div class="news">
+        {news.map((a) => (
+          <a href={`/actualites/${a.slug}/`} class="reveal">
+            <div class="news__img"><img src={a.image} alt="" loading="lazy" /></div>
+            <p class="tag" style="margin-top:1rem">{a.categorie} · {fmt(a.date)}</p>
+            <h3>{a.titre}</h3>
+            <p class="muted">{a.extrait}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: 100svh; min-height: 620px; color: #fff; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: zoom 18s ease-out forwards; }
+  @keyframes zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.55) 100%); }
+  .hero__txt { position: relative; padding-bottom: clamp(4rem, 9vh, 7rem); }
+  .hero__txt .eyebrow { color: rgba(255,255,255,.8); }
+  .hero__txt .lead { margin-top: 2rem; color: rgba(255,255,255,.88); max-width: 56ch; }
+  .hero__scroll { position: absolute; right: 1.5rem; bottom: 2rem; font-size: 1.3rem; opacity: .8; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
+  .metiers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .metier { padding: 2rem 2rem 2.5rem 0; border-right: 1px solid var(--line); transition: background .3s; }
+  .metier + .metier { padding-left: 2rem; }
+  .metier:last-child { border-right: 0; }
+  .metier__n { font-size: 2.4rem; color: var(--accent); display: block; margin-bottom: 2.5rem; }
+  .metier h3 { margin-bottom: .8rem; }
+  .metier p { font-size: .95rem; }
+  .refs { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: auto auto; gap: 3rem 2.5rem; }
+  .refs > :first-child { grid-row: span 2; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .chiffre { font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 200; letter-spacing: -0.03em; margin-bottom: .4rem; }
+  .chiffres .tag { color: #a9a59c; }
+  .labels { display: flex; flex-wrap: wrap; gap: .8rem 2.5rem; margin-top: 5rem; padding-top: 2rem; border-top: 1px solid #33363a; color: #a9a59c; font-size: .85rem; letter-spacing: .06em; }
+  .news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .news__img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); }
+  .news__img img { width: 100%; height: 100%; object-fit: cover; }
+  .news h3 { margin: .5rem 0 .6rem; }
+  .news p.muted { font-size: .95rem; }
+  @media (max-width: 960px) {
+    .metiers, .chiffres { grid-template-columns: 1fr 1fr; }
+    .metier { padding-left: 0 !important; border-right: 0; border-bottom: 1px solid var(--line); }
+    .refs, .news { grid-template-columns: 1fr; }
+    .refs > :first-child { grid-row: auto; }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { render } from 'astro:content';
+import { getOffres, fmtDate as fmt } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getOffres()).map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const { Content } = await render(o.entry);
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Candidature — ' + o.titre)}`;
+---
+<Base title={o.titre} description={o.resume}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/recrutement/">Recrutement</a> / {o.contrat} · {o.lieu}</p>
+      <h1 style="font-size:clamp(2.2rem,4.5vw,4rem);max-width:none">{o.titre}</h1>
+      {o.resume && <p class="lead">{o.resume}</p>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="tag">Publiée le {fmt(o.date)}</p>
+        <a class="btn" style="margin-top:1.5rem" href={mail}>Postuler</a>
+      </div>
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { font-size: 1.08rem; }
+  .prose :global(h2), .prose :global(h3) { font-size: 1.5rem; margin: 2rem 0 .8rem; }
+  .prose :global(ul) { padding-left: 1.2rem; }
+</style>

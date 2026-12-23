@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import RefCard from '../../components/RefCard.astro';
+import { getReferences } from '../../lib/content';
+const refs = await getReferences();
+const cats = [...new Set(refs.map((r) => r.categorie))];
+---
+<Base title="Références">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Références</p>
+      <h1>Des projets <em>concrets</em>, partout en France.</h1>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrer par catégorie">
+        <button class="on" data-f="*">Toutes</button>
+        {cats.map((c) => <button data-f={c}>{c}</button>)}
+      </div>
+      <div class="grid">
+        {refs.map((r) => <div class="item" data-cat={r.categorie}><RefCard r={r} /></div>)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filters { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .filters button { background: none; border: 1px solid var(--line); padding: .55rem 1.1rem; font: inherit; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; color: var(--muted); }
+  .filters button.on, .filters button:hover { border-color: var(--ink); color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem 2.5rem; padding-bottom: 6rem; }
+  .item.hide { display: none; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll<HTMLElement>('.item').forEach((it) => it.classList.toggle('hide', f !== '*' && it.dataset.cat !== f));
+  }));
+</script>

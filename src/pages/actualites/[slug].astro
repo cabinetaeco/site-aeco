@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getActualites, fmtDate as fmt } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getActualites()).map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a.entry);
+---
+<Base title={a.titre} description={a.extrait}>
+  <article>
+    <section class="page-head" style="border:0">
+      <div class="wrap narrow">
+        <p class="eyebrow"><a href="/actualites/">Actualités</a> / {a.categorie} · {fmt(a.date)}</p>
+        <h1 style="font-size:clamp(2.2rem,4.5vw,4rem);max-width:none">{a.titre}</h1>
+        {a.extrait && <p class="lead">{a.extrait}</p>}
+      </div>
+    </section>
+    {a.image && <div class="wrap"><img class="cover" src={a.image} alt="" /></div>}
+    <section class="section">
+      <div class="wrap narrow prose"><Content /></div>
+    </section>
+  </article>
+</Base>
+<style>
+  .narrow { max-width: 760px; }
+  .cover { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  .prose { font-size: 1.12rem; }
+  .prose :global(img) { margin-block: 2rem; }
+  .prose :global(h2) { font-size: 1.8rem; margin: 2.5rem 0 1rem; }
+  .prose :global(a) { text-decoration: underline; }
+</style>

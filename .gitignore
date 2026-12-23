@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+api/node_modules/
+.env
+.env.*
+local.settings.json
+.DS_Store

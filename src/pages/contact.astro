@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Parlons de votre <em>projet</em>.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        {site.agences.map((a) => (
+          <div class="bloc"><p class="tag">{a.role} — {a.ville}</p><p>{a.adresse}<br />{a.cp}</p></div>
+        ))}
+        <div class="bloc">
+          <p class="tag">Nous joindre</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a></p>
+        </div>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); alert('Maquette : l’envoi sera branché à la mise en ligne.');">
+        <div class="two">
+          <label>Nom<input name="nom" required /></label>
+          <label>Société<input name="societe" /></label>
+        </div>
+        <div class="two">
+          <label>E-mail<input type="email" name="email" required /></label>
+          <label>Téléphone<input type="tel" name="tel" /></label>
+        </div>
+        <label>Objet
+          <select name="objet"><option>Projet / consultation</option><option>Expertise assurance</option><option>Candidature</option><option>Autre</option></select>
+        </label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bloc { padding-block: 1.4rem; border-top: 1px solid var(--line); }
+  .bloc .tag { margin-bottom: .5rem; }
+  .form { display: grid; gap: 1.6rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  label { display: grid; gap: .5rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: .6rem 0; border-radius: 0; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
+  .btn { justify-self: start; background: none; cursor: pointer; font-family: inherit; color: var(--ink); }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+</style>

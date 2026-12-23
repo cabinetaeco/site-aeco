@@ -1,0 +1,44 @@
+---
+import site from '../data/site.json';
+---
+<footer class="ft section--dark">
+  <div class="wrap">
+    <div class="ft__top">
+      <h2>Un projet à <em>chiffrer</em>,<br />une enveloppe à tenir ?</h2>
+      <a href="/contact/" class="btn">Nous écrire</a>
+    </div>
+    <div class="ft__grid">
+      <div>
+        <p class="ft__logo">AECO</p>
+        <p class="ft__muted">{site.baseline}</p>
+      </div>
+      {site.agences.map((a) => (
+        <div>
+          <p class="ft__label">{a.role} — {a.ville}</p>
+          <p>{a.adresse}<br />{a.cp}</p>
+        </div>
+      ))}
+      <div>
+        <p class="ft__label">Contact</p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a></p>
+        <p><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      </div>
+    </div>
+    <div class="ft__bottom">
+      <span>© {new Date().getFullYear()} AECO</span>
+      <span><a href="/recrutement/">Recrutement</a> · <a href="/mentions-legales/">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft { padding-block: clamp(5rem, 9vw, 8rem) 2rem; }
+  .ft__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: 5rem; border-bottom: 1px solid #33363a; }
+  .ft__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; padding-block: 3.5rem; font-size: .95rem; color: #c9c5bc; }
+  .ft__logo { letter-spacing: .32em; font-weight: 500; color: var(--paper); }
+  .ft__label { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #8b877f; margin-bottom: .8rem; }
+  .ft__muted { color: #8b877f; }
+  .ft__grid a:hover { color: var(--paper); }
+  .ft__bottom { display: flex; justify-content: space-between; font-size: .8rem; color: #8b877f; border-top: 1px solid #33363a; padding-top: 1.5rem; }
+  @media (max-width: 860px) { .ft__grid { grid-template-columns: 1fr 1fr; } }
+</style>
